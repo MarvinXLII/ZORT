@@ -1,0 +1,259 @@
+// use hjson; allows for commenting
+{
+    "Randomizer Settings": {
+	Skills: {
+	    shuffle_skills: {
+		label: "Shuffle battle skills"
+		default: False
+		help: "Shuffles battle skills among PCs and the MC's jobs."
+		indent: {
+		    shuffle_job_weapons: {
+			label: "Shuffle weapons"
+			default: False
+			help: "Change weapons jobs can equip, e.g. Clerics could equip a Sword and Dagger rather than a Staff and a Fan.\nTweaks to shields of early game enemies will be modified to account for this."
+		    }
+		}
+	    }
+	    shuffle_support: {
+		label: "Shuffle support skills"
+		default: False
+		help: "Shuffles support skills among PCs and the MC's jobs."
+	    }
+	    shuffle_ultimate_techniques: {
+		label: "Shuffle ultimate techniques"
+		default: False
+		help: "Shuffles ultimate techniques among PCs and the MC's jobs."
+	    }
+	}
+	PCs: {
+	    shuffle_recruits: {
+		label: "Shuffle recruited PCs"
+		default: False
+		help: "Shuffles PCs recruited, e.g. you might get Isla instead of Celsus. During the prologue, Stia, Phenn, and Laurana are recruited as normal. Their recruitments during the 'Kinders of the Flame' questline are included in the shuffle.\nTweaks to shields of early game enemies will be modified to account for this."
+		indent: {
+		    shuffle_recruits_include_el: {
+			label: "Include El"
+			default: False
+			help: "Include El in the shuffle. Her replacement will be recruited only once at the first time you would normally recruit El. Neither El nor her replacement will get removed from the party."
+		    }
+		    shuffle_recruits_include_sazantos: {
+			label: "Include Sazantos"
+			default: False
+			help: "Include Sazantos in the shuffle. He, or his replacement, will be recruited only once in 'Finale: The Rings Sealed Away' and will remain in the party for the rest of the game."
+		    }
+		}
+	    }
+	    pc_stats: {
+		label: "Player stats"
+		default: 'None'
+		help: "Randomizes PC stats.\n\nShuffle: e.g. Reime's stats can end up on Stia.\n\nRandom: Random stats are generated."
+		type: OptionMenu
+		options: [
+		    'None',
+		    'Shuffle',
+		    'Random',
+		]
+	    }
+	}
+    }
+    "Other Settings": {
+	Battles: {
+	    battles_scale_exp: {
+		label: "Scale Exp"
+		default: 1
+		type: SpinBox
+		min: 0
+		max: 100
+		increment: 1
+		help: "Scales experience gained from each enemy in battle."
+	    }
+	    battles_scale_jp: {
+		label: "Scale JP"
+		default: 1
+		type: SpinBox
+		min: 0
+		max: 100
+		increment: 1
+		help: "Scales JP gained from each enemy in battle."
+	    }
+	    battles_scale_leaves: {
+		label: "Scale leaves"
+		default: 1
+		type: SpinBox
+		min: 0
+		max: 100
+		increment: 1
+		help: "Scales leaves gained from each enemy in battle."
+	    }
+	    battles_scale_enemy_hp: {
+		label: "Scale enemy HP"
+		default: 1
+		type: SpinBox
+		varType: double
+		min: 0.1
+		max: 10
+		increment: 0.1
+		help: "Scales HP of enemies"
+	    }
+	    battles_scale_enemy_phys_atk: {
+		label: "Scale enemy Phys. Atk."
+		default: 1
+		type: SpinBox
+		varType: double
+		min: 0.1
+		max: 10
+		increment: 0.1
+		help: "Scales physical attack of enemies"
+	    }
+	    battles_scale_enemy_elem_atk: {
+		label: "Scale enemy Elem. Atk."
+		default: 1
+		type: SpinBox
+		varType: double
+		min: 0.1
+		max: 10
+		increment: 0.1
+		help: "Scales magic attack of enemies"
+	    }
+	    battles_scale_enemy_phys_def: {
+		label: "Scale enemy Phys. Def."
+		default: 1
+		type: SpinBox
+		varType: double
+		min: 0.1
+		max: 10
+		increment: 0.1
+		help: "Scales physical defense of enemies"
+	    }
+	    battles_scale_enemy_elem_def: {
+		label: "Scale enemy Elem. Def"
+		default: 1
+		type: SpinBox
+		varType: double
+		min: 0.1
+		max: 10
+		increment: 0.1
+		help: "Scales magice defense of enemies"
+	    }
+	    battles_scale_enemy_accuracy: {
+		label: "Scale enemy Accuracy"
+		default: 1
+		type: SpinBox
+		varType: double
+		min: 0.1
+		max: 10
+		increment: 0.1
+		help: "Scales accuracy of enemies"
+	    }
+	    battles_scale_enemy_evasion: {
+		label: "Scale enemy Evasion"
+		default: 1
+		type: SpinBox
+		varType: double
+		min: 0.1
+		max: 10
+		increment: 0.1
+		help: "Scales evasion of enemies"
+	    }
+	    battles_scale_enemy_speed: {
+		label: "Scale enemy Speed"
+		default: 1
+		type: SpinBox
+		varType: double
+		min: 0.1
+		max: 10
+		increment: 0.1
+		help: "Scales speed of enemies"
+	    }
+	    battles_scale_enemy_crit: {
+		label: "Scale enemy Crit."
+		default: 1
+		type: SpinBox
+		varType: double
+		min: 0.1
+		max: 10
+		increment: 0.1
+		help: "Scales crit rate of enemies"
+	    }
+	    // battles_scale_enemy_crit_def: {
+	    // 	label: "Scale enemy Crit. Def."
+	    // 	default: 1
+	    // 	type: SpinBox
+	    // 	varType: double
+	    // 	min: 0.1
+	    // 	max: 10
+	    // 	increment: 0.1
+	    // 	help: "Scales crit defense of enemies"
+	    // }
+	    // battlesDropRates: {
+	    // 	label: "Enemies always drop items"
+	    // 	class: Battles
+	    // 	attribute: always_drop_item
+	    // 	builder: drop_item_rate
+	    // 	default: Nothing
+	    // 	help: "Enemies always drop items after battle."
+	    // }
+	}
+	"Path Actions": {
+	    path_actions_inquire: {
+		label: "Inquire 100% success rate"
+		default: False
+		help: "Inquire with a 100% success rate."
+	    }
+	    path_actions_entreat: {
+		label: "Entreat 100% success rate"
+		default: False
+		help: "Entreat with a 100% success rate."
+	    }
+	    path_actions_purchase: {
+		label: "Purchase for 1 leaf"
+		default: False
+		help: "Purchase an item for only 1 Leaf."
+	    }
+	    path_actions_haggle: {
+		label: "Haggle 100% success rate"
+		default: False
+		help: "Haggle with a 100% success rate."
+	    }
+	    path_actions_hire: {
+		label: "Hire 100% success rate"
+		default: False
+		help: "Hire with a 100% success rate."
+	    }
+	    path_actions_recruit: {
+		label: "Recruit 100% success rate"
+		default: False
+		help: "Recruit with a 100% success rate."
+	    }
+	    path_actions_invite: {
+		label: "Invite 100% success rate"
+		default: False
+		help: "Invite with a 100% success rate."
+	    }
+	}
+	Wishvale: {
+	    wishvale_free_buildings: {
+		label: "Buildings have no cost"
+		default: False
+		help: "Buildings in Wishvale can be constructed without any building materials."
+	    }
+	    wishvale_free_upgrades: {
+		label: "Upgrades have no cost"
+		default: False
+		help: "Upgrading buildings requires 0 Radiant Cornerstones."
+	    }
+	}
+	Miscellaneous: {
+	    qol_spurning_ribbon: {
+		label: "Start with a Spurning Ribbon"
+		default: False
+		help: "The main character will start with a Spurning Ribbon equipped."
+	    }
+	    qol_fast_travel: {
+		label: "Early fast travel"
+		default: False
+		help: "Allows fast travel early, equivalent to the feature unlocked in Wishvale.\n\nNB: Traveling to Cerulean Caves won't work properly in the early game."
+	    }
+	}
+    }
+}

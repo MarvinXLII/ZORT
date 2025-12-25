@@ -1,0 +1,13 @@
+*~
+*.pak
+*.uasset
+*.uexp
+*.yaml
+*.txt
+__pycache__
+seed_*
+Paks
+dist
+build
+mybuild
+settings.json
