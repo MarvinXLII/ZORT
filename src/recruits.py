@@ -264,6 +264,7 @@ class Recruits(Rando):
             initialize_el()
 
         initialize_wishvale_recruits()
+        initialize_phenn()
 
         data = load_data(self._include_el, self._include_sazantos)
 
@@ -399,6 +400,19 @@ def shuffle_recruits(data, vanilla):
     return replaced_by, moved_to
 
 
+def initialize_phenn():
+    table = Mod.load_table('Event/VTown/T01_01/EvT01_01_08a')
+    row = table.get_row(41)
+    assert row.m_Command == 10029
+    assert row.m_OptAry[0] == '18' # another "Phenn" other than "2"
+    table.del_row(41)
+
+    table = Mod.load_table('Event/VTown/T01_01/EvT01_01_08b')
+    row = table.get_row(107)
+    assert row.m_Command == 10030
+    assert row.m_CharaDataId == 109
+    table.del_row(107)
+
 def initialize_sazantos():
     # # Default flag for his tutorial is 0, making his tutorial ALWAYS
     # # active when swapped with another recruit.
@@ -518,7 +532,7 @@ def initialize_el():
     row = table.get_row(124)
     assert row.m_Command == 5515
     assert row.m_OptAry[0] == '950201'
-    
+
     ### THIS HAS NO EFFECT ON KEEPING EL!!!
     ### HER REMOVAL MUST BE HARDCODED SOMEWHERE ELSE
     # table = Mod.load_table('Event/VBoss/B04_05/EvB04_05_02b')
