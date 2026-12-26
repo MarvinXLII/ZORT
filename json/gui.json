@@ -1,259 +1,493 @@
-// use hjson; allows for commenting
 {
     "Randomizer Settings": {
-	Skills: {
-	    shuffle_skills: {
-		label: "Shuffle battle skills"
-		default: False
-		help: "Shuffles battle skills among PCs and the MC's jobs."
-		indent: {
-		    shuffle_job_weapons: {
-			label: "Shuffle weapons"
-			default: False
-			help: "Change weapons jobs can equip, e.g. Clerics could equip a Sword and Dagger rather than a Staff and a Fan.\nTweaks to shields of early game enemies will be modified to account for this."
-		    }
-		}
-	    }
-	    shuffle_support: {
-		label: "Shuffle support skills"
-		default: False
-		help: "Shuffles support skills among PCs and the MC's jobs."
-	    }
-	    shuffle_ultimate_techniques: {
-		label: "Shuffle ultimate techniques"
-		default: False
-		help: "Shuffles ultimate techniques among PCs and the MC's jobs."
-	    }
-	}
-	PCs: {
-	    shuffle_recruits: {
-		label: "Shuffle recruited PCs"
-		default: False
-		help: "Shuffles PCs recruited, e.g. you might get Isla instead of Celsus. During the prologue, Stia, Phenn, and Laurana are recruited as normal. Their recruitments during the 'Kinders of the Flame' questline are included in the shuffle.\nTweaks to shields of early game enemies will be modified to account for this."
-		indent: {
-		    shuffle_recruits_include_el: {
-			label: "Include El"
-			default: False
-			help: "Include El in the shuffle. Her replacement will be recruited only once at the first time you would normally recruit El. Neither El nor her replacement will get removed from the party."
-		    }
-		    shuffle_recruits_include_sazantos: {
-			label: "Include Sazantos"
-			default: False
-			help: "Include Sazantos in the shuffle. He, or his replacement, will be recruited only once in 'Finale: The Rings Sealed Away' and will remain in the party for the rest of the game."
-		    }
-		}
-	    }
-	    pc_stats: {
-		label: "Player stats"
-		default: 'None'
-		help: "Randomizes PC stats.\n\nShuffle: e.g. Reime's stats can end up on Stia.\n\nRandom: Random stats are generated."
-		type: OptionMenu
-		options: [
-		    'None',
-		    'Shuffle',
-		    'Random',
-		]
-	    }
-	}
-    }
+        "Skills": {
+            "shuffle_skills": {
+                "label": "Shuffle battle skills",
+                "default": "False",
+                "help": "Shuffles battle skills among PCs and the MC's jobs.",
+                "indent": {
+                    "shuffle_job_weapons": {
+                        "label": "Shuffle weapons",
+                        "default": "False",
+                        "newline": "True",
+                        "help": "Change weapons jobs can equip, e.g. Clerics could equip a Sword and Dagger rather than a Staff and a Fan.\nTweaks to shields of early game enemies will be modified to account for this."
+                    }
+                }
+            },
+            "shuffle_support": {
+                "label": "Shuffle support skills",
+                "default": "False",
+                "help": "Shuffles support skills among PCs and the MC's jobs."
+            },
+            "shuffle_ultimate_techniques": {
+                "label": "Shuffle ultimate techniques",
+                "default": "False",
+                "help": "Shuffles ultimate techniques among PCs and the MC's jobs."
+            }
+        },
+        "PCs": {
+            "shuffle_recruits": {
+                "label": "Shuffle recruited PCs",
+                "default": "False",
+                "help": "Shuffles PCs recruited, e.g. you might get Isla instead of Celsus. During the prologue, Stia, Phenn, and Laurana are recruited as normal. Their recruitments during the 'Kinders of the Flame' questline are included in the shuffle.\nTweaks to shields of early game enemies will be modified to account for this.",
+                "indent": {
+                    "shuffle_recruits_include_el": {
+                        "label": "Include El",
+                        "default": "False",
+                        "newline": "True",
+                        "help": "Include El in the shuffle. Her replacement will be recruited only once at the first time you would normally recruit El. Neither El nor her replacement will get removed from the party."
+                    },
+                    "shuffle_recruits_include_sazantos": {
+                        "label": "Include Sazantos",
+                        "default": "False",
+                        "newline": "True",
+                        "help": "Include Sazantos in the shuffle. He, or his replacement, will be recruited only once in 'Finale: The Rings Sealed Away' and will remain in the party for the rest of the game."
+                    }
+                }
+            },
+            "pc_stats": {
+                "label": "Player stats",
+                "default": "None",
+                "help": "Randomizes PC stats.\n\nShuffle: e.g. Reime's stats can end up on Stia.\n\nRandom: Random stats are generated.",
+                "type": "OptionMenu",
+                "options": [
+                    "None",
+                    "Shuffle",
+                    "Random"
+                ]
+            }
+        }
+    },
+    "Random Item Settings": {
+        "Items": {
+            "shuffle_chests": {
+                "label": "Shuffle chests",
+                "default": "False",
+                "help": "Shuffles chests and blue sparkles. The Eerie Statue along with key items like Letter Fragments will stay in the default locations."
+            },
+            "shuffle_npc": {
+                "label": "Shuffle NPC items",
+                "default": "False",
+                "help": "Shuffles items received from NPCs, including through Purchase, Entreat, Contend, Collections Points, and Inquire. Key items like Delitia's Aqeeq accessory are kept in their default locations. Some key items such as seeds can be included if the options below are selected."
+            },
+            "shuffle_include_equipment": {
+                "label": "Include equipment",
+                "default": "False",
+                "help": "Includes weapons, armor, headgear, and accessories in the shuffle.",
+                "depend": [
+                    "shuffle_chests",
+                    "shuffle_npc"
+                ],
+                "indent": {
+                    "shuffle_separately_equipment": {
+                        "label": "Shuffle separately",
+                        "default": "False",
+                        "newline": "False",
+                        "help": "Shuffle equipment separately from other shuffled items."
+                    }
+                }
+            },
+            "shuffle_include_runes": {
+                "label": "Include master skills",
+                "default": "False",
+                "help": "Includes master skills in the shuffle.",
+                "depend": [
+                    "shuffle_chests",
+                    "shuffle_npc"
+                ],
+                "indent": {
+                    "shuffle_separately_runes": {
+                        "label": "Shuffle separately",
+                        "default": "False",
+                        "newline": "False",
+                        "help": "Shuffle master skills separately from other shuffled items."
+                    }
+                }
+            },
+            "shuffle_include_seeds": {
+                "label": "Include seeds",
+                "default": "False",
+                "help": "Includes seeds in the shuffle. Either 'Shuffle separately' or QOL option 'Quick Wishvale' is recommended if this option is selected.",
+                "depend": [
+                    "shuffle_chests",
+                    "shuffle_npc"
+                ],
+                "indent": {
+                    "shuffle_separately_seeds": {
+                        "label": "Shuffle separately",
+                        "default": "False",
+                        "newline": "False",
+                        "help": "Shuffle seeds separately from other shuffled items."
+                    }
+                }
+            },
+            "shuffle_include_livestock": {
+                "label": "Include livestock",
+                "default": "False",
+                "help": "Includes the Cow, Pig, and Sheep in the shuffle. Either 'Shuffle separately' or QOL option 'Quick Wishvale' is recommended if this option is selected.",
+                "depend": [
+                    "shuffle_chests",
+                    "shuffle_npc"
+                ],
+                "indent": {
+                    "shuffle_separately_livestock": {
+                        "label": "Shuffle separately",
+                        "default": "False",
+                        "newline": "False",
+                        "help": "Shuffle livestock separately from other shuffled items."
+                    }
+                }
+            },
+            "shuffle_include_recipes": {
+                "label": "Include recipes",
+                "default": "False",
+                "help": "Includes recipes in the shuffle. Smithy recipes not included.",
+                "depend": [
+                    "shuffle_chests",
+                    "shuffle_npc"
+                ],
+                "indent": {
+                    "shuffle_separately_recipes": {
+                        "label": "Shuffle separately",
+                        "default": "False",
+                        "newline": "False",
+                        "help": "Shuffle recipes and recipe books separately from other shuffled items."
+                    }
+                }
+            },
+            "shuffle_include_trade_goods": {
+                "label": "Include trade goods",
+                "default": "False",
+                "help": "Includes trade goods in the shuffle.",
+                "depend": [
+                    "shuffle_chests",
+                    "shuffle_npc"
+                ],
+                "indent": {
+                    "shuffle_separately_trade_goods": {
+                        "label": "Shuffle separately",
+                        "default": "False",
+                        "newline": "False",
+                        "help": "Shuffle trade goods separately from other shuffled items."
+                    }
+                }
+            },
+            "shuffle_include_music_scores": {
+                "label": "Include music scores",
+                "default": "False",
+                "help": "Include music scores in the shuffle",
+                "depend": [
+                    "shuffle_chests",
+                    "shuffle_npc"
+                ],
+                "indent": {
+                    "shuffle_separately_music_scores": {
+                        "label": "Shuffle separately",
+                        "default": "False",
+                        "newline": "False",
+                        "help": "Shuffle music scores separately from other shuffled items."
+                    }
+                }
+            },
+            "shuffle_include_sell_only": {
+                "label": "Include sell-only",
+                "default": "False",
+                "help": "Include sell-only items in the shuffle, such as Pebbles and Quality Whiskey.",
+                "depend": [
+                    "shuffle_chests",
+                    "shuffle_npc"
+                ],
+                "indent": {
+                    "shuffle_separately_sell_only": {
+                        "label": "Shuffle separately",
+                        "default": "False",
+                        "newline": "False",
+                        "help": "Shuffle sell-only items separately from other shuffled items."
+                    }
+                }
+            },
+            "shuffle_include_blueprints": {
+                "label": "Include blueprints",
+                "default": "False",
+                "help": "Include blueprints in the shuffle.",
+                "depend": [
+                    "shuffle_chests",
+                    "shuffle_npc"
+                ],
+                "indent": {
+                    "shuffle_separately_blueprints": {
+                        "label": "Shuffle separately",
+                        "default": "False",
+                        "newline": "False",
+                        "help": "Shuffle blueprints separately from other shuffled items."
+                    }
+                }
+            },
+            "shuffle_include_materials": {
+                "label": "Include materials",
+                "default": "False",
+                "help": "Include materials in the shuffle.",
+                "depend": [
+                    "shuffle_chests",
+                    "shuffle_npc"
+                ],
+                "indent": {
+                    "shuffle_separately_materials": {
+                        "label": "Shuffle separately",
+                        "default": "False",
+                        "newline": "False",
+                        "help": "Shuffle materials separately from other shuffled items."
+                    }
+                }
+            },
+            "shuffle_include_nuts": {
+                "label": "Include nuts",
+                "default": "False",
+                "help": "Include nuts in the shuffle.",
+                "depend": [
+                    "shuffle_chests",
+                    "shuffle_npc"
+                ],
+                "indent": {
+                    "shuffle_separately_nuts": {
+                        "label": "Shuffle separately",
+                        "default": "False",
+                        "newline": "False",
+                        "help": "Shuffle nuts separately from other shuffled items."
+                    }
+                }
+            },
+            "shuffle_include_food": {
+                "label": "Include food",
+                "default": "False",
+                "help": "Include food items and cooking ingredients in the shuffle.",
+                "depend": [
+                    "shuffle_chests",
+                    "shuffle_npc"
+                ],
+                "indent": {
+                    "shuffle_separately_food": {
+                        "label": "Shuffle separately",
+                        "default": "False",
+                        "newline": "False",
+                        "help": "Shuffle food items separately from other shuffled items."
+                    }
+                }
+            },
+            "shuffle_include_misc": {
+                "label": "Include miscellaneous",
+                "default": "False",
+                "help": "Include miscellaneous non-key items in the shuffle, e.g. soulstones, healing items, money.",
+                "depend": [
+                    "shuffle_chests",
+                    "shuffle_npc"
+                ],
+                "indent": {
+                    "shuffle_separately_misc": {
+                        "label": "Shuffle separately",
+                        "default": "False",
+                        "newline": "False",
+                        "help": "Shuffle miscellaneous non-key items separately from other shuffled items."
+                    }
+                }
+            }
+        }
+    },
     "Other Settings": {
-	Battles: {
-	    battles_scale_exp: {
-		label: "Scale Exp"
-		default: 1
-		type: SpinBox
-		min: 0
-		max: 100
-		increment: 1
-		help: "Scales experience gained from each enemy in battle."
-	    }
-	    battles_scale_jp: {
-		label: "Scale JP"
-		default: 1
-		type: SpinBox
-		min: 0
-		max: 100
-		increment: 1
-		help: "Scales JP gained from each enemy in battle."
-	    }
-	    battles_scale_leaves: {
-		label: "Scale leaves"
-		default: 1
-		type: SpinBox
-		min: 0
-		max: 100
-		increment: 1
-		help: "Scales leaves gained from each enemy in battle."
-	    }
-	    battles_scale_enemy_hp: {
-		label: "Scale enemy HP"
-		default: 1
-		type: SpinBox
-		varType: double
-		min: 0.1
-		max: 10
-		increment: 0.1
-		help: "Scales HP of enemies"
-	    }
-	    battles_scale_enemy_phys_atk: {
-		label: "Scale enemy Phys. Atk."
-		default: 1
-		type: SpinBox
-		varType: double
-		min: 0.1
-		max: 10
-		increment: 0.1
-		help: "Scales physical attack of enemies"
-	    }
-	    battles_scale_enemy_elem_atk: {
-		label: "Scale enemy Elem. Atk."
-		default: 1
-		type: SpinBox
-		varType: double
-		min: 0.1
-		max: 10
-		increment: 0.1
-		help: "Scales magic attack of enemies"
-	    }
-	    battles_scale_enemy_phys_def: {
-		label: "Scale enemy Phys. Def."
-		default: 1
-		type: SpinBox
-		varType: double
-		min: 0.1
-		max: 10
-		increment: 0.1
-		help: "Scales physical defense of enemies"
-	    }
-	    battles_scale_enemy_elem_def: {
-		label: "Scale enemy Elem. Def"
-		default: 1
-		type: SpinBox
-		varType: double
-		min: 0.1
-		max: 10
-		increment: 0.1
-		help: "Scales magice defense of enemies"
-	    }
-	    battles_scale_enemy_accuracy: {
-		label: "Scale enemy Accuracy"
-		default: 1
-		type: SpinBox
-		varType: double
-		min: 0.1
-		max: 10
-		increment: 0.1
-		help: "Scales accuracy of enemies"
-	    }
-	    battles_scale_enemy_evasion: {
-		label: "Scale enemy Evasion"
-		default: 1
-		type: SpinBox
-		varType: double
-		min: 0.1
-		max: 10
-		increment: 0.1
-		help: "Scales evasion of enemies"
-	    }
-	    battles_scale_enemy_speed: {
-		label: "Scale enemy Speed"
-		default: 1
-		type: SpinBox
-		varType: double
-		min: 0.1
-		max: 10
-		increment: 0.1
-		help: "Scales speed of enemies"
-	    }
-	    battles_scale_enemy_crit: {
-		label: "Scale enemy Crit."
-		default: 1
-		type: SpinBox
-		varType: double
-		min: 0.1
-		max: 10
-		increment: 0.1
-		help: "Scales crit rate of enemies"
-	    }
-	    // battles_scale_enemy_crit_def: {
-	    // 	label: "Scale enemy Crit. Def."
-	    // 	default: 1
-	    // 	type: SpinBox
-	    // 	varType: double
-	    // 	min: 0.1
-	    // 	max: 10
-	    // 	increment: 0.1
-	    // 	help: "Scales crit defense of enemies"
-	    // }
-	    // battlesDropRates: {
-	    // 	label: "Enemies always drop items"
-	    // 	class: Battles
-	    // 	attribute: always_drop_item
-	    // 	builder: drop_item_rate
-	    // 	default: Nothing
-	    // 	help: "Enemies always drop items after battle."
-	    // }
-	}
-	"Path Actions": {
-	    path_actions_inquire: {
-		label: "Inquire 100% success rate"
-		default: False
-		help: "Inquire with a 100% success rate."
-	    }
-	    path_actions_entreat: {
-		label: "Entreat 100% success rate"
-		default: False
-		help: "Entreat with a 100% success rate."
-	    }
-	    path_actions_purchase: {
-		label: "Purchase for 1 leaf"
-		default: False
-		help: "Purchase an item for only 1 Leaf."
-	    }
-	    path_actions_haggle: {
-		label: "Haggle 100% success rate"
-		default: False
-		help: "Haggle with a 100% success rate."
-	    }
-	    path_actions_hire: {
-		label: "Hire 100% success rate"
-		default: False
-		help: "Hire with a 100% success rate."
-	    }
-	    path_actions_recruit: {
-		label: "Recruit 100% success rate"
-		default: False
-		help: "Recruit with a 100% success rate."
-	    }
-	    path_actions_invite: {
-		label: "Invite 100% success rate"
-		default: False
-		help: "Invite with a 100% success rate."
-	    }
-	}
-	Wishvale: {
-	    wishvale_free_buildings: {
-		label: "Buildings have no cost"
-		default: False
-		help: "Buildings in Wishvale can be constructed without any building materials."
-	    }
-	    wishvale_free_upgrades: {
-		label: "Upgrades have no cost"
-		default: False
-		help: "Upgrading buildings requires 0 Radiant Cornerstones."
-	    }
-	}
-	Miscellaneous: {
-	    qol_spurning_ribbon: {
-		label: "Start with a Spurning Ribbon"
-		default: False
-		help: "The main character will start with a Spurning Ribbon equipped."
-	    }
-	    qol_fast_travel: {
-		label: "Early fast travel"
-		default: False
-		help: "Allows fast travel early, equivalent to the feature unlocked in Wishvale.\n\nNB: Traveling to Cerulean Caves won't work properly in the early game."
-	    }
-	}
+        "Battles": {
+            "battles_scale_exp": {
+                "label": "Scale Exp",
+                "default": 1,
+                "type": "SpinBox",
+                "min": 0,
+                "max": 100,
+                "increment": 1,
+                "help": "Scales experience gained from each enemy in battle."
+            },
+            "battles_scale_jp": {
+                "label": "Scale JP",
+                "default": 1,
+                "type": "SpinBox",
+                "min": 0,
+                "max": 100,
+                "increment": 1,
+                "help": "Scales JP gained from each enemy in battle."
+            },
+            "battles_scale_leaves": {
+                "label": "Scale leaves",
+                "default": 1,
+                "type": "SpinBox",
+                "min": 0,
+                "max": 100,
+                "increment": 1,
+                "help": "Scales leaves gained from each enemy in battle."
+            },
+            "battles_scale_enemy_hp": {
+                "label": "Scale enemy HP",
+                "default": 1,
+                "type": "SpinBox",
+                "varType": "double",
+                "min": 0.1,
+                "max": 10,
+                "increment": 0.1,
+                "help": "Scales HP of enemies"
+            },
+            "battles_scale_enemy_phys_atk": {
+                "label": "Scale enemy Phys. Atk.",
+                "default": 1,
+                "type": "SpinBox",
+                "varType": "double",
+                "min": 0.1,
+                "max": 10,
+                "increment": 0.1,
+                "help": "Scales physical attack of enemies"
+            },
+            "battles_scale_enemy_elem_atk": {
+                "label": "Scale enemy Elem. Atk.",
+                "default": 1,
+                "type": "SpinBox",
+                "varType": "double",
+                "min": 0.1,
+                "max": 10,
+                "increment": 0.1,
+                "help": "Scales magic attack of enemies"
+            },
+            "battles_scale_enemy_phys_def": {
+                "label": "Scale enemy Phys. Def.",
+                "default": 1,
+                "type": "SpinBox",
+                "varType": "double",
+                "min": 0.1,
+                "max": 10,
+                "increment": 0.1,
+                "help": "Scales physical defense of enemies"
+            },
+            "battles_scale_enemy_elem_def": {
+                "label": "Scale enemy Elem. Def",
+                "default": 1,
+                "type": "SpinBox",
+                "varType": "double",
+                "min": 0.1,
+                "max": 10,
+                "increment": 0.1,
+                "help": "Scales magice defense of enemies"
+            },
+            "battles_scale_enemy_accuracy": {
+                "label": "Scale enemy Accuracy",
+                "default": 1,
+                "type": "SpinBox",
+                "varType": "double",
+                "min": 0.1,
+                "max": 10,
+                "increment": 0.1,
+                "help": "Scales accuracy of enemies"
+            },
+            "battles_scale_enemy_evasion": {
+                "label": "Scale enemy Evasion",
+                "default": 1,
+                "type": "SpinBox",
+                "varType": "double",
+                "min": 0.1,
+                "max": 10,
+                "increment": 0.1,
+                "help": "Scales evasion of enemies"
+            },
+            "battles_scale_enemy_speed": {
+                "label": "Scale enemy Speed",
+                "default": 1,
+                "type": "SpinBox",
+                "varType": "double",
+                "min": 0.1,
+                "max": 10,
+                "increment": 0.1,
+                "help": "Scales speed of enemies"
+            },
+            "battles_scale_enemy_crit": {
+                "label": "Scale enemy Crit.",
+                "default": 1,
+                "type": "SpinBox",
+                "varType": "double",
+                "min": 0.1,
+                "max": 10,
+                "increment": 0.1,
+                "help": "Scales crit rate of enemies"
+            }
+        },
+        "Path Actions": {
+            "path_actions_inquire": {
+                "label": "Inquire 100% success rate",
+                "default": "False",
+                "help": "Inquire with a 100% success rate."
+            },
+            "path_actions_entreat": {
+                "label": "Entreat 100% success rate",
+                "default": "False",
+                "help": "Entreat with a 100% success rate."
+            },
+            "path_actions_purchase": {
+                "label": "Purchase for 1 leaf",
+                "default": "False",
+                "help": "Purchase an item for only 1 Leaf."
+            },
+            "path_actions_haggle": {
+                "label": "Haggle 100% success rate",
+                "default": "False",
+                "help": "Haggle with a 100% success rate."
+            },
+            "path_actions_hire": {
+                "label": "Hire 100% success rate",
+                "default": "False",
+                "help": "Hire with a 100% success rate."
+            },
+            "path_actions_recruit": {
+                "label": "Recruit 100% success rate",
+                "default": "False",
+                "help": "Recruit with a 100% success rate."
+            },
+            "path_actions_invite": {
+                "label": "Invite 100% success rate",
+                "default": "False",
+                "help": "Invite with a 100% success rate."
+            }
+        },
+        "Wishvale": {
+            "qol_quick_wishvale": {
+                "label": "Quick Wishvale",
+                "default": "False",
+                "help": "Speeds up rebuilding Wishvale events, and skips needs for key items like seeds and livestock."
+            },
+            "qol_wishvale_free_buildings": {
+                "label": "Free Wishvale buildings",
+                "default": "False",
+                "help": "All construction costs in Wishvale are free."
+            },
+            "qol_wishvale_free_upgrades": {
+                "label": "Free Wishvale building upgrades",
+                "default": "False",
+                "help": "Upgrading buildings in Wishvale is free."
+            }
+        },
+        "Miscellaneous": {
+            "qol_spurning_ribbon": {
+                "label": "Start with a Spurning Ribbon",
+                "default": "False",
+                "help": "The main character will start with a Spurning Ribbon equipped."
+            },
+            "qol_fast_travel": {
+                "label": "Early Fast Travel",
+                "default": "False",
+                "help": "Allows fast travel early, equivalent to the feature unlocked in Wishvale.\n\nNB: Traveling to Cerulean Caves won't work as expected in the early game, taking you to northeastern exit. Traveling to Emberglow Slopes instead takes you to Emberglow: East District to prevent hardlocks during Master of Power chapters."
+            },
+            "qol_world_map_chests": {
+                "label": "Early Area Research",
+                "default": "False",
+                "help": "Displays chests counts and undefeated Elite Enemies on the World Map."
+            },
+            "qol_blue_chests": {
+                "label": "Early unlocked blue chests",
+                "default": "False",
+                "help": "Blue chests are unlocked."
+            }
+        }
     }
 }

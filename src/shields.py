@@ -79,20 +79,19 @@ def adapt_shields(recruits, skills):
     set_weapons('MC_Prologue')
     set_weapons('Phenn')
     set_weapons('Stia')
-    update_physical_shields(98008, target=1) # Scarlet Wings
-    update_physical_shields(98002) # Emerald Direwolf
+    update_physical_shields(98008, target=2) # Scarlet Wings
+    update_physical_shields(98002, target=4) # Emerald Direwolf
 
     available_weapons.clear()
     set_weapons('MC_Prologue')
     set_weapons('Phenn')
     set_weapons('Laurana')
-    update_physical_shields(98020) # Scarlet Wings Corporal
-    update_physical_shields(98030) # Scarlet Wings
+    update_physical_shields(98020, target=3) # Scarlet Wings Corporal
+    update_physical_shields(98030, target=3) # Scarlet Wings
 
     # Forest
     prologue_random_encounters = [
-        1, # Marmot
-        3, # Scaled Viper
+        32334, # Scaled Viper
         32343, # Marmot
         32344, # Shambling Weed
     ]
@@ -181,3 +180,11 @@ def adapt_shields(recruits, skills):
     # Chapter 1: Master of Fame
     update_physical_shields(5025) # Aide (Vanguard)
     update_physical_shields(5026) # Aide (Rearguard)
+
+    ### Bestower of All Ch. 7: Sazantos
+    available_weapons.clear()
+    set_weapons('Sazantos')
+    update_physical_shields(98040) # Cardinal
+    update_physical_shields(99128) # Cardinal
+    update_physical_shields(99129) # Cardinal
+    update_physical_shields(98041) # Cardinal Teragraf

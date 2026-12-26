@@ -53,6 +53,9 @@ class JobWeapons:
             return self._weapons[1]
         return self._subweapon
 
+    def clear_weapons(self):
+        self._weapons = []
+
     def add_weapon(self, weapon):
         assert len(self._weapons) < 2
         if len(self._weapons) == 0:
@@ -102,33 +105,47 @@ class Weapons(Rando):
             candidates.append(slot.weapon)
             candidates.append(slot.subweapon)
 
-        used = [False] * len(candidates)
-
         # Keep mc slot separate, later must guarantee that these have
-        # 2 weapons (neighter slot empty) to prevent confusion when picking
+        # 2 weapons (neither slot empty) to prevent confusion when picking
         # the MC's job near the end of the prologue.
         mc_slots = slots[:8]
         other_slots = slots[8:]
         random.shuffle(other_slots)
-        random.shuffle(candidates)
-        # Move empty slots to the end, ensuring none of them end up on the MC's slots
-        candidates.sort(key=lambda x: x.weapon == WeaponType.NONE)
 
-        i = 0
-        unfilled = []
-        for _ in range(2):
+        while True:
+            random.shuffle(candidates)
+            # Move empty slots to the end, ensuring none of them end up on the MC's slots
+            candidates.sort(key=lambda x: x.weapon == WeaponType.NONE)
+
             for slot in mc_slots + other_slots:
-                while used[i]:
-                    i += 1
-                for j in range(i, len(candidates)):
-                    if used[j]:
-                        continue
-                    added = slot.add_weapon(candidates[j])
-                    if added:
-                        used[j] = True
-                        break
-                else:
-                    unfilled.append(slot)
+                slot.clear_weapons()
+
+            # Fill slots
+            i = 0
+            unfilled = []
+            used = [False] * len(candidates)
+            for _ in range(2):
+                for slot in mc_slots + other_slots:
+                    while used[i]:
+                        i += 1
+                    for j in range(i, len(candidates)):
+                        if used[j]:
+                            continue
+                        added = slot.add_weapon(candidates[j])
+                        if added:
+                            used[j] = True
+                            break
+                    else:
+                        unfilled.append(slot)
+
+            # Ensure mc slots have at least 1 of each weapon
+            w = set()
+            for slot in mc_slots:
+                w.add(slot.weapon.weapon)
+                if slot.subweapon:
+                    w.add(slot.subweapon.weapon)
+            if len(w) == 8:
+                break
 
         if unfilled: # max 4 unfilled slots
             unused_candidates = [c for c in candidates if not used[i]]

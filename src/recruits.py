@@ -372,6 +372,11 @@ def shuffle_recruits(data, vanilla):
         for w in weights.values():
             w[index[slot]] = 0
 
+    # Prefer to keep recruit shuffling independent from everything else,
+    # e.g. class weapons shuffling. Hence keep the following separate from
+    # recruit shuffling, as it has some random sampling when setting
+    # weapons and subweapons.
+    for candidate, slot in moved_to.items():
         # Fill slot with new recruitable PC
         d = data[slot]
         v = vanilla[candidate]
@@ -414,14 +419,13 @@ def initialize_phenn():
     table.del_row(107)
 
 def initialize_sazantos():
-    # # Default flag for his tutorial is 0, making his tutorial ALWAYS
-    # # active when swapped with another recruit.
-    # # Just make it impossible to trigger.
-    # table = Mod.load_table('Npc/NpcSetList_FP_Forest_N0_9001_A1')
-    # row = table.get_row(99046)
-    # assert row.m_label == 'Event_EvTutorial_545'
-    # row.m_TrigConditionID[0] = '1' ## SEEMS TO WORK BUT KNOW CLUE IF THIS FLAG MEANS ANYTHING
-    # row.m_TrigConditionID[0] = row.m_NoneConditionID[0] ## DOESN'T WORK
+    # Default flag for his tutorial is 0, making his tutorial ALWAYS
+    # active when swapped with another recruit.
+    # Just make it impossible to trigger.
+    table = Mod.load_table('Npc/NpcSetList_FP_Forest_N0_9001_A1')
+    row = table.get_row(99046)
+    assert row.m_label == 'Event_EvTutorial_545'
+    row.m_TrigConditionID[0] = '991693'
 
     # Keep first time Sazantos joins
     table = Mod.load_table('Event/VBoss/B04_00/EvB04_00_00_010csb')
@@ -500,7 +504,7 @@ def initialize_sazantos():
     gametext = Mod.load_table('GameText/Localize/EN-US/SystemText/GameTextUI')
     row = gametext.get_row(95080)
     row.m_gametext[0] = row.m_gametext[0].replace('Sazantos will be removed as a companion.',
-                                                  "Sazantos will still be removed as a companion\ndespite the randomizer saying he won't!\nYou can get him back just before the Or'galdera fight.")
+                                                  "Sazantos will still be removed as a companion\n in the randomizer!\nYou can get him back just before the Or'galdera fight.")
 
 def initialize_el():
 
@@ -596,6 +600,11 @@ def initialize_wishvale_recruits():
     assert testrow1.m_Command == 5515
     assert testrow1.m_OptAry[0] == '940204'
     assert testrow1.m_OptAry[1] == '1000'
+
+    table = Mod.load_table('Npc/NpcSetList_TP_Other_N0_9002_A1')
+    row = table.get_row(99601)
+    assert row.m_TrigConditionID[0] == 992125
+    row.m_TrigConditionID[0] = 991692 # Flag from Quest/QuestTrigCondition for stia unique sprite 940204
 
     # Ludo
     # Join and wish are in different files
@@ -897,10 +906,11 @@ def finalize_duo_recruits(data, replacements, vanilla):
 
 
 def finalize_sazantos(data, moved_to):
-    # # Do not allow Sazantos into Wishvale
-    # data[moved_to['Sazantos']].delete_event_wish()
-    if moved_to['Sazantos'] != 'Sazantos':
-        data[moved_to['Sazantos']].delete_tutorial_popup()
+    pass
+    # # # Do not allow Sazantos into Wishvale
+    # # data[moved_to['Sazantos']].delete_event_wish()
+    # if moved_to['Sazantos'] != 'Sazantos':
+    #     data[moved_to['Sazantos']].delete_tutorial_popup()
 
 
 def finalize_el(data, moved_to):

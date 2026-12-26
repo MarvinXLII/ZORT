@@ -1,9 +1,13 @@
 from pathlib import Path
+from typing import ClassVar
+
+from collections import deque
+from collections.abc import Callable
+from dataclasses import dataclass
 
 import tkinter as tk
 from tkinter import ttk, filedialog, Listbox
 from release import RELEASE
-import hjson
 import json
 import random
 import traceback
@@ -57,11 +61,27 @@ class CreateToolTip(object):
         #     self.tw.destroy()
 
 
+@dataclass
+class Node:
+    label: str
+    var: tk.BooleanVar
+    button: tk.Button
+    toggle: Callable[[], None]
+    parents: List[tk.Button]
+    children: List[tk.Button]
+
+    instance_count: ClassVar[int] = 0
+    def __post_init__(self):
+        Node.instance_count += 1
+        self._count = Node.instance_count
+
+    def __hash__(self):
+        return hash(self._count)
 
 class GuiApplication:
     def __init__(self, settings=None, path=None):
         self.master = tk.Tk()
-        self.master.geometry('750x580') # width x height
+        self.master.geometry('750x620') # width x height
         self.master.title(MAIN_TITLE)
         self.initialize_gui()
         self.initialize_settings(settings)
@@ -77,7 +97,7 @@ class GuiApplication:
         self.mod = None
 
         with open(get_filename(gui_json), 'r') as file:
-            self.json_file = hjson.loads(file.read())
+            self.json_file = json.loads(file.read())
 
         #####################
         # PAKS FOLDER STUFF #
@@ -137,7 +157,9 @@ Files will be read from "Octopath_Traveler0/Content/Local/DataBase".
 
         # options
         self.button_data = [] # (variable, button, command, children)
-        self.leaders = {}
+        self.children = {}
+        self.parents = {}
+        buttons = {}
         for tab_name, tab in tabs.items():
             fields = self.json_file[tab_name]
             col = 0
@@ -157,16 +179,28 @@ Files will be read from "Octopath_Traveler0/Content/Local/DataBase".
                         row += 1
                     else:
                         button = self.add_button(lf, row, 0, s_key, stuff, offset=10)
-                        row += 1
+                        buttons[s_key] = button
                         if 'indent' in stuff:
-                            _, _, _, children = self.button_data[-1]
+                            node = self.button_data[-1]
                             for m_key, more_stuff in stuff['indent'].items():
-                                b = self.add_button(lf, row, 0, m_key, more_stuff, offset=30, state=tk.DISABLED)
-                                children.append(b)
-                                row += 1
+                                if more_stuff['newline'] == 'True':
+                                    row += 1
+                                    offset = 30
+                                elif more_stuff['newline'] == 'False':
+                                    offset = 250
+                                else:
+                                    raise Exception("")
+                                b = self.add_button(lf, row, 0, m_key, more_stuff, offset=offset, state=tk.DISABLED)
+                                assert m_key not in buttons
+                                buttons[m_key] = b
+                                node.children.append(b)
+                                self.parents[m_key].append(node.button)
+                        row += 1
                         if 'depend' in stuff:
                             button.config(state=tk.DISABLED)
-                            self.leaders[stuff['depend']].append(button)
+                            for dependency in stuff['depend']:
+                                self.children[dependency].append(button)
+                                self.parents[s_key].append(buttons[dependency])
 
         if 'Other Mods' in tabs:
             other_mods = tabs['Other Mods']
@@ -178,17 +212,19 @@ Files will be read from "Octopath_Traveler0/Content/Local/DataBase".
 
     def add_button(self, frame, row, col, key, stuff, offset=0, state=tk.NORMAL):
         text = stuff['label']
-        children = []
         variable = tk.BooleanVar()
         command = self.make_toggler(variable, stuff)
         button = ttk.Checkbutton(frame, text=text, variable=variable, command=command, state=state)
         button.grid(row=row, column=col, padx=offset, sticky='w')
-        self.button_data.append((variable, button, command, children))
-        self.build_tool_tip(button, stuff)
+        node = Node(key, variable, button, command, [], [])
+        self.button_data.append(node)
+        self.build_tool_tip(node.button, stuff)
         assert key not in self.settings, key
-        self.settings[key] = variable
-        assert key not in self.leaders
-        self.leaders[key] = children
+        self.settings[key] = node.var
+        assert key not in self.children, key
+        self.children[key] = node.children
+        assert key not in self.parents, key
+        self.parents[key] = node.parents
         return button
 
     def add_box(self, frame, row, key, stuff):
@@ -223,29 +259,55 @@ Files will be read from "Octopath_Traveler0/Content/Local/DataBase".
         self.build_tool_tip(box, stuff)
 
     def get_button_data(self, variable=None, button=None, command=None):
-        for v, b, c, d in self.button_data:
-            if variable and variable == v:
+        for node in self.button_data:
+            if variable and variable == node.var:
                 break
-            if button and button == b:
+            if button and button == node.button:
                 break
-            if command and command == c:
+            if command and command == node.command:
                 break
         else:
             sys.exit("Variable not stored in button_data!")
-        return v, b, c, d
+        return node
 
     def make_toggler(self, variable, stuff):
         def f():
-            _, _, _, children = self.get_button_data(variable)
-            if variable.get():
-                for btn in children:
-                    btn.config(state=tk.NORMAL)
+            node = self.get_button_data(variable)
+
+            if node.var.get():
+                # Current button is enabled, so toggle on children only
+                children = deque(node.children)
+                while children:
+                    child = children.popleft()
+                    nc = self.get_button_data(button=child)
+                    nc.button.config(state=tk.NORMAL)
+                    if nc.var.get():
+                        children += nc.children
             else:
-                for btn in children:
-                    var, _, com, _ = self.get_button_data(button=btn)
-                    btn.config(state=tk.DISABLED)
-                    var.set(False)
-                    com()
+                # Disable this node if all normal parents are off
+                # Skip disabling root nodes
+                for parent in node.parents:
+                    np = self.get_button_data(button=parent)
+                    if np.var.get() and np.button['state'].string == 'normal':
+                        break
+                else:
+                    if node.parents:
+                        node.button.config(state=tk.DISABLED)
+
+                # Only disable if all parents are disabled.
+                # If current button is disabled, must disable all descendents
+                children = deque(node.children)
+                while children:
+                    child = children.popleft()
+                    nc = self.get_button_data(button=child)
+                    for parent in nc.parents:
+                        np = self.get_button_data(button=parent)
+                        if np.var.get() and np.button.cget('state').string == 'normal':
+                            break
+                    else:
+                        nc.button.config(state=tk.DISABLED)
+                        children += nc.children
+
         return f
 
     def get_path(self):
@@ -284,14 +346,22 @@ Files will be read from "Octopath_Traveler0/Content/Local/DataBase".
         self.settings['release'].set(RELEASE)
         if settings is None:
             return
+
         for key, value in settings.items():
             if key == 'release':
                 continue
             if key not in self.settings:
                 continue
             self.settings[key].set(value)
-        for _, _, command, _ in self.button_data:
-            command()
+
+        queue = set(filter(lambda x: not x.parents, self.button_data))
+        while queue:
+            next_queue = set()
+            for node in queue:
+                node.button.config(state=tk.NORMAL)
+                if node.var.get():
+                    next_queue.update([self.get_button_data(button=c) for c in node.children])
+            queue = next_queue
 
     def bottom_label(self, text, fg, row):
         L = tk.Label(self.canvas, text=text, fg=fg)
@@ -341,11 +411,6 @@ def randomize(settings, path):
         mod.dump()
         return True
     except:
-        # TEMPORARY!!!
-        import shutil
-        dirname = f"seed_{settings['seed']}"
-        shutil.move(dirname, f'FAILED_{dirname}')
-
         traceback.print_exc()
         print('Failed with seed', settings['seed'])
         return False

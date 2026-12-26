@@ -12,14 +12,16 @@ See the executable for full descriptions of each option. Options include:
 * Shuffle support skills
 * Shuffle ultimate techniques
 * Shuffle/random job stats
-
-\* Many Attack animations don't exist and will just be a blank square.
+* Shuffle chests
+* Shuffle items from NPCs
 
 Also included are various quality of life improvements:
 
 * Start with a Spurning Ribbon
 * 100\% success rates for various Path Actions
 * No costs for buildings and upgrades in Wishvale
+* Early Fast Travel and Area Research
+* Unlocked blue chests
 
 ## Known Issues
 
@@ -36,6 +38,10 @@ Also included are various quality of life improvements:
 * Enemy data dumped is the whole data file. Read it with caution, as
   it can be a bit misleading due to unused or even duplicate rows for
   enemies (e.g. see the multiple entries for Caits).
+
+* Spoiler files for NPC items are mostly correct, but there may be
+  a few lines labeled with the wrong path action (typically Combat
+  when it should be Entreat).
 
 ## Usage
 
